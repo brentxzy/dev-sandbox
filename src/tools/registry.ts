@@ -1,0 +1,100 @@
+import type { LucideIcon } from 'lucide-react'
+import { Braces, KeyRound, Regex, Shield } from 'lucide-react'
+import type { ComponentType } from 'react'
+import { HashCryptoGenerator } from './hash-crypto-generator/HashCryptoGenerator'
+import { JsonYamlFormatter } from './json-yaml-formatter/JsonYamlFormatter'
+import { JwtDecoder } from './jwt-decoder/JwtDecoder'
+import { RegexTester } from './regex-tester/RegexTester'
+
+export const TOOL_CATEGORIES = [
+  'Encoders/Decoders',
+  'Formatters',
+  'Security/Crypto',
+  'Text/Regex',
+] as const
+
+export type ToolCategory = (typeof TOOL_CATEGORIES)[number]
+
+export interface ToolDefinition {
+  id: string
+  name: string
+  description: string
+  category: ToolCategory
+  icon: LucideIcon
+  component: ComponentType
+  keywords?: string[]
+}
+
+export const TOOL_REGISTRY: readonly ToolDefinition[] = [
+  {
+    id: 'jwt-decoder',
+    name: 'JWT Decoder & Verifier',
+    description:
+      'Decode JSON Web Tokens, inspect timestamp claims, and verify signatures locally via Web Crypto.',
+    category: 'Encoders/Decoders',
+    icon: KeyRound,
+    component: JwtDecoder,
+    keywords: [
+      'jwt',
+      'token',
+      'auth',
+      'bearer',
+      'base64',
+      'claims',
+      'verify',
+      'signature',
+      'jwk',
+      'pem',
+      'hs256',
+      'rs256',
+      'es256',
+    ],
+  },
+  {
+    id: 'json-yaml-formatter',
+    name: 'JSON / YAML Formatter',
+    description: 'Validate, format, minify, and convert between JSON and YAML.',
+    category: 'Formatters',
+    icon: Braces,
+    component: JsonYamlFormatter,
+    keywords: ['json', 'yaml', 'yml', 'pretty', 'minify', 'lint', 'format'],
+  },
+  {
+    id: 'hash-crypto-generator',
+    name: 'Hash & Crypto Generator',
+    description: 'Generate SHA digests, HMACs, UUIDs, and random secrets using Web Crypto.',
+    category: 'Security/Crypto',
+    icon: Shield,
+    component: HashCryptoGenerator,
+    keywords: ['hash', 'sha256', 'sha512', 'hmac', 'uuid', 'crypto', 'digest'],
+  },
+  {
+    id: 'regex-tester',
+    name: 'Regex Tester',
+    description: 'Test regular expressions with match groups, flags, and worker isolation.',
+    category: 'Text/Regex',
+    icon: Regex,
+    component: RegexTester,
+    keywords: ['regex', 'regexp', 'pattern', 'match', 'capture', 'replace'],
+  },
+] as const
+
+/**
+ * Look up a registered tool by its unique identifier.
+ */
+export function getToolById(id: string): ToolDefinition | undefined {
+  return TOOL_REGISTRY.find((tool) => tool.id === id)
+}
+
+/**
+ * Return tools grouped in display order by category.
+ */
+export function getToolsGroupedByCategory(): Array<{
+  category: ToolCategory
+  tools: ToolDefinition[]
+}> {
+  return TOOL_CATEGORIES.map((category) => ({
+    category,
+    tools: TOOL_REGISTRY.filter((tool) => tool.category === category),
+  })).filter((group) => group.tools.length > 0)
+}
