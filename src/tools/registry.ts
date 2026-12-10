@@ -52,12 +52,24 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = [
   },
   {
     id: 'json-yaml-formatter',
-    name: 'JSON / YAML Formatter',
-    description: 'Validate, format, minify, and convert between JSON and YAML.',
+    name: 'JSON / YAML Formatter & Diff',
+    description:
+      'Format, minify, sort keys, convert JSON ↔ YAML, and diff payloads in a Web Worker.',
     category: 'Formatters',
     icon: Braces,
     component: JsonYamlFormatter,
-    keywords: ['json', 'yaml', 'yml', 'pretty', 'minify', 'lint', 'format'],
+    keywords: [
+      'json',
+      'yaml',
+      'yml',
+      'pretty',
+      'minify',
+      'lint',
+      'format',
+      'convert',
+      'diff',
+      'sort',
+    ],
   },
   {
     id: 'hash-crypto-generator',
