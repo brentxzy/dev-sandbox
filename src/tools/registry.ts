@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { Braces, KeyRound, Regex, Shield } from 'lucide-react'
 import type { ComponentType } from 'react'
-import { HashCryptoGenerator } from './hash-crypto-generator/HashCryptoGenerator'
+import { HashGenerator } from './hash-crypto/HashGenerator'
 import { JsonYamlFormatter } from './json-yaml-formatter/JsonYamlFormatter'
 import { JwtDecoder } from './jwt-decoder/JwtDecoder'
 import { RegexTester } from './regex-tester/RegexTester'
@@ -73,12 +73,30 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = [
   },
   {
     id: 'hash-crypto-generator',
-    name: 'Hash & Crypto Generator',
-    description: 'Generate SHA digests, HMACs, UUIDs, and random secrets using Web Crypto.',
+    name: 'Hash, HMAC & Crypto Generator',
+    description:
+      'Hash text or local files, sign HMACs, and generate UUIDs, passwords, secrets, and PEM keypairs via Web Crypto.',
     category: 'Security/Crypto',
     icon: Shield,
-    component: HashCryptoGenerator,
-    keywords: ['hash', 'sha256', 'sha512', 'hmac', 'uuid', 'crypto', 'digest'],
+    component: HashGenerator,
+    keywords: [
+      'hash',
+      'sha256',
+      'sha384',
+      'sha512',
+      'sha1',
+      'checksum',
+      'hmac',
+      'uuid',
+      'password',
+      'secret',
+      'keypair',
+      'pem',
+      'ecdsa',
+      'rsa',
+      'crypto',
+      'digest',
+    ],
   },
   {
     id: 'regex-tester',
