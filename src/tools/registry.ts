@@ -101,11 +101,22 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = [
   {
     id: 'regex-tester',
     name: 'Regex Tester',
-    description: 'Test regular expressions with match groups, flags, and worker isolation.',
+    description:
+      'Test regular expressions with live match highlighting, capture/named groups, Replace mode, and 1.5s ReDoS worker protection.',
     category: 'Text/Regex',
     icon: Regex,
     component: RegexTester,
-    keywords: ['regex', 'regexp', 'pattern', 'match', 'capture', 'replace'],
+    keywords: [
+      'regex',
+      'regexp',
+      'pattern',
+      'match',
+      'capture',
+      'named',
+      'replace',
+      'redos',
+      'flags',
+    ],
   },
 ] as const
 
